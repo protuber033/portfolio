@@ -88,6 +88,9 @@ Wat hij nakijkt, en waarom elk punt erin staat:
 | `/api/beheer` vraagt eerst om inloggen | daarachter zit je mailbox |
 | de beheerpagina staat op noindex | een postvak hoort niet in Google |
 | een te groot verzoek legt de server niet om | een fout uit een async afhandelaar stopt in Node het hele proces |
+| een scanner wordt buitengesloten | 60% van het verkeer was iemand die naar je wachtwoorden zocht |
+| een zoekmachine juist niet | diezelfde regel per ongeluk op Google loslaten kost je je vindbaarheid |
+| de sitescan vraagt eerst om de contactpagina | anders is het een gratis meetdienst voor een programma |
 
 Na een verse clone staat de hook er niet, want die gaat niet mee in git:
 
@@ -118,6 +121,36 @@ waar de code ligt.
 In `vps/` staat een complete opzet om deze site op je eigen Linux-server te
 zetten in plaats van op Railway: server klaarmaken, als service draaien, nginx
 ervoor, gratis ssl, en bijwerken met één commando. Zie `vps/README.md`.
+
+## De poortwachter
+
+In zeven dagen kwamen er 5302 verzoeken binnen. Daarvan kregen er **3159 een
+404**: geautomatiseerde inbraakpogingen die een lijstje afgaan — `/.env`,
+`/.git/config`, `/.aws/credentials`, `/wp-config.php.bak`, `/secrets.json`.
+Eén adres deed er in z'n eentje 259. Ze vinden niets, want de server geeft
+alleen uit wat op de lijst in `magDit()` staat, maar ze kosten wel rekentijd.
+
+`tools/poortwachter.mjs` doet drie dingen:
+
+| | |
+| --- | --- |
+| **De strafbank** | acht verzoeken naar een adres dat deze site nooit gehad heeft, en je bent een uur niet welkom. Daarna een kort 403'je zonder dat er een bestand van schijf komt. |
+| **Een bewijsje voor de scan** | `/api/scan` wil een kort geldig koekje zien dat de server meegeeft bij de contactpagina. HttpOnly, `SameSite=Strict`, en `Path=/api/scan` zodat de browser het nergens anders heen stuurt. Het is aan je ip gebonden en moet minstens anderhalve seconde oud zijn — wie meteen scant heeft niet getypt. |
+| **Een dak** | twaalf scans per bezoeker per tien minuten, veertig per dag, en vierhonderd voor de hele site per dag. |
+
+**Zoekmachines worden met opzet niet geweerd.** Een verwijderde projectpagina
+blijft een gewone 404 zonder gevolgen: alleen paden buiten `werk/`, `img/`,
+`contact/` en `beheer/` tellen als verdacht. Google dat een oud adres opnieuw
+ophaalt loopt dus nergens tegenaan. `npm run check` toetst dat allebei:
+de scanner moet buiten komen te staan en Googlebot moet binnen blijven.
+
+Wie koekjes heeft uitgezet komt er ook nog in, maar via een krappere deur: het
+verzoek moet dan van de eigen contactpagina komen (`sec-fetch-site` en
+`referer`), en dan mag het vier keer per tien minuten in plaats van twaalf.
+
+Het ondertekengeheim wordt bij elke start vers gemaakt. Er hoeft dus niets voor
+ingesteld te worden, en een herstart maakt hooguit de bewijsjes van dat moment
+ongeldig — die verlopen toch binnen twee uur.
 
 ## Het postvak op `/beheer`
 

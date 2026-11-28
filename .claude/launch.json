@@ -6,6 +6,24 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["start"],
       "port": 3000
+    },
+    {
+      "name": "demos",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["-e", "process.env.PORT='3107';import('./demos/server.js')"],
+      "port": 3107
+    },
+    {
+      "name": "pulsepro",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["-e", "process.env.PORT='3210';process.chdir('C:/temp/pulsepro-recovery');require('child_process').spawn('npx',['tsx','server.ts'],{stdio:'inherit',shell:true})"],
+      "port": 3210
+    },
+    {
+      "name": "pulsepro-prod",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["-e", "process.env.PORT='3211';process.chdir('C:/temp/pulsepro-recovery');require('child_process').spawn('npx',['tsx','server.ts','--prod'],{stdio:'inherit',shell:true})"],
+      "port": 3211
     }
   ]
 }

@@ -1,0 +1,1950 @@
+{
+  "product": {
+    "naam": "SupplyChain Desk",
+    "onder": "Leveranciersrisico's onder NIS2 en de Cyberbeveiligingswet"
+  },
+  "organisaties": [
+    {
+      "id": "o1",
+      "naam": "Drinkwaterbedrijf Eemdal",
+      "sector": "Drinkwater"
+    },
+    {
+      "id": "o2",
+      "naam": "Zorggroep Vechtzicht",
+      "sector": "Zorg"
+    }
+  ],
+  "gebruikers": [
+    {
+      "id": "u1",
+      "naam": "Sanne de Wit",
+      "email": "sanne@eemdal.voorbeeld.nl",
+      "wachtwoord": "welkom",
+      "rol": "security",
+      "orgId": "o1"
+    },
+    {
+      "id": "u2",
+      "naam": "Joost Kramer",
+      "email": "joost@eemdal.voorbeeld.nl",
+      "wachtwoord": "welkom",
+      "rol": "auditor",
+      "orgId": "o1"
+    },
+    {
+      "id": "u3",
+      "naam": "Leila Amrani",
+      "email": "leila@netvast.voorbeeld.nl",
+      "wachtwoord": "welkom",
+      "rol": "leverancier",
+      "levId": "l1"
+    },
+    {
+      "id": "u4",
+      "naam": "Pieter Hoekstra",
+      "email": "pieter@vechtzicht.voorbeeld.nl",
+      "wachtwoord": "welkom",
+      "rol": "security",
+      "orgId": "o2"
+    }
+  ],
+  "modellen": {
+    "o1": {
+      "systeemtoegang": 25,
+      "gegevens": 20,
+      "kritikaliteit": 20,
+      "afhankelijkheid": 15,
+      "maatregelen": 15,
+      "onderaannemers": 5
+    },
+    "o2": {
+      "systeemtoegang": 20,
+      "gegevens": 30,
+      "kritikaliteit": 20,
+      "afhankelijkheid": 10,
+      "maatregelen": 15,
+      "onderaannemers": 5
+    }
+  },
+  "leveranciers": [
+    {
+      "id": "l1",
+      "naam": "NetVast Beheer",
+      "kvk": "71234560",
+      "land": "Nederland",
+      "website": "netvast.voorbeeld.nl"
+    },
+    {
+      "id": "l2",
+      "naam": "Kroonwolk Hosting",
+      "kvk": "68120034",
+      "land": "Nederland",
+      "website": "kroonwolk.voorbeeld.nl"
+    },
+    {
+      "id": "l3",
+      "naam": "Telmeto Sensoren",
+      "kvk": "80455112",
+      "land": "Nederland",
+      "website": "telmeto.voorbeeld.nl"
+    },
+    {
+      "id": "l4",
+      "naam": "Procesbrein Automatisering",
+      "kvk": "59001278",
+      "land": "Nederland",
+      "website": "procesbrein.voorbeeld.nl"
+    },
+    {
+      "id": "l5",
+      "naam": "Loonwijs Salaris",
+      "kvk": "62330981",
+      "land": "Nederland",
+      "website": "loonwijs.voorbeeld.nl"
+    },
+    {
+      "id": "l6",
+      "naam": "Factuurstroom",
+      "kvk": "77810245",
+      "land": "Ierland",
+      "website": "factuurstroom.voorbeeld.nl"
+    },
+    {
+      "id": "l7",
+      "naam": "Pomptechniek Oost",
+      "kvk": "40112876",
+      "land": "Nederland",
+      "website": "pomptechniekoost.voorbeeld.nl"
+    },
+    {
+      "id": "l8",
+      "naam": "Wachtpost Beveiliging",
+      "kvk": "55620417",
+      "land": "Nederland",
+      "website": "wachtpost.voorbeeld.nl"
+    },
+    {
+      "id": "l9",
+      "naam": "Kantoorhuys",
+      "kvk": "30987112",
+      "land": "Nederland",
+      "website": "kantoorhuys.voorbeeld.nl"
+    },
+    {
+      "id": "l10",
+      "naam": "Schoonwerk Facilitair",
+      "kvk": "45780231",
+      "land": "Nederland",
+      "website": "schoonwerk.voorbeeld.nl"
+    },
+    {
+      "id": "l11",
+      "naam": "Drukkerij Eemkade",
+      "kvk": "32011458",
+      "land": "Nederland",
+      "website": "eemkade.voorbeeld.nl"
+    },
+    {
+      "id": "l12",
+      "naam": "Labnorm Analyse",
+      "kvk": "69402217",
+      "land": "Nederland",
+      "website": "labnorm.voorbeeld.nl"
+    },
+    {
+      "id": "l13",
+      "naam": "Klantlijn Contactcenter",
+      "kvk": "74550983",
+      "land": "Nederland",
+      "website": "klantlijn.voorbeeld.nl"
+    },
+    {
+      "id": "l14",
+      "naam": "Veldwerk Infra",
+      "kvk": "51239876",
+      "land": "Nederland",
+      "website": "veldwerkinfra.voorbeeld.nl"
+    },
+    {
+      "id": "l15",
+      "naam": "Mailbaken",
+      "kvk": "83002145",
+      "land": "Duitsland",
+      "website": "mailbaken.voorbeeld.nl"
+    },
+    {
+      "id": "l16",
+      "naam": "Codekamer",
+      "kvk": "78123409",
+      "land": "Nederland",
+      "website": "codekamer.voorbeeld.nl"
+    },
+    {
+      "id": "l17",
+      "naam": "Archiefkluis",
+      "kvk": "36558120",
+      "land": "Nederland",
+      "website": "archiefkluis.voorbeeld.nl"
+    },
+    {
+      "id": "l18",
+      "naam": "Energiehuis Levering",
+      "kvk": "27119804",
+      "land": "Nederland",
+      "website": "energiehuis.voorbeeld.nl"
+    },
+    {
+      "id": "l19",
+      "naam": "Glasnet Zakelijk",
+      "kvk": "34871026",
+      "land": "Nederland",
+      "website": "glasnet.voorbeeld.nl"
+    },
+    {
+      "id": "l20",
+      "naam": "Lerenlab Academy",
+      "kvk": "81200457",
+      "land": "België",
+      "website": "lerenlab.voorbeeld.nl"
+    },
+    {
+      "id": "l21",
+      "naam": "Printvloot Lease",
+      "kvk": "60318842",
+      "land": "Nederland",
+      "website": "printvloot.voorbeeld.nl"
+    },
+    {
+      "id": "l22",
+      "naam": "Koffiepunt Automaten",
+      "kvk": "39450012",
+      "land": "Nederland",
+      "website": "koffiepunt.voorbeeld.nl"
+    },
+    {
+      "id": "l23",
+      "naam": "Zorgdossier Online",
+      "kvk": "75009321",
+      "land": "Nederland",
+      "website": "zorgdossier.voorbeeld.nl"
+    },
+    {
+      "id": "l24",
+      "naam": "Medlab Koeriers",
+      "kvk": "48223190",
+      "land": "Nederland",
+      "website": "medlab.voorbeeld.nl"
+    },
+    {
+      "id": "l25",
+      "naam": "Roostervast",
+      "kvk": "82214470",
+      "land": "Nederland",
+      "website": "roostervast.voorbeeld.nl"
+    }
+  ],
+  "dossiers": [
+    {
+      "id": "LEV-0001",
+      "orgId": "o1",
+      "levId": "l1",
+      "dienst": "Extern beheer van servers, werkplekken en netwerk",
+      "soort": "IT-beheer",
+      "toegang": "Beheerdersrechten",
+      "gegevens": "Persoonsgegevens",
+      "contract": {
+        "nr": "CTR-2023-118",
+        "einde": "d:+410"
+      },
+      "contact": {
+        "naam": "Leila Amrani",
+        "email": "leila@netvast.voorbeeld.nl"
+      },
+      "onder": [
+        "Kroonwolk Hosting (back-upopslag)"
+      ],
+      "f": [
+        4,
+        2,
+        4,
+        4,
+        2,
+        2
+      ],
+      "override": null,
+      "laatste": "d:-352",
+      "volgende": "d:+13",
+      "fase": "vragenlijst uitstaand",
+      "historie": [
+        {
+          "op": "d:-352",
+          "door": "Sanne de Wit",
+          "score": 80,
+          "cat": "kritiek",
+          "reden": "Jaarlijkse herbeoordeling afgerond."
+        },
+        {
+          "op": "d:-717",
+          "door": "Sanne de Wit",
+          "score": 84,
+          "cat": "kritiek",
+          "reden": "Eerste beoordeling bij contractstart."
+        }
+      ]
+    },
+    {
+      "id": "LEV-0002",
+      "orgId": "o1",
+      "levId": "l2",
+      "dienst": "Hosting klantportaal en meterstanden-app",
+      "soort": "Cloud en SaaS",
+      "toegang": "Beperkte toegang",
+      "gegevens": "Persoonsgegevens",
+      "contract": {
+        "nr": "CTR-2024-031",
+        "einde": "d:+520"
+      },
+      "contact": {
+        "naam": "Bram Kuipers",
+        "email": "bram@kroonwolk.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        2,
+        3,
+        3,
+        3,
+        1,
+        0
+      ],
+      "override": null,
+      "laatste": "d:-60",
+      "volgende": "d:+305",
+      "fase": "beoordeeld",
+      "historie": [
+        {
+          "op": "d:-60",
+          "door": "Sanne de Wit",
+          "score": 58,
+          "cat": "hoog",
+          "reden": "SOC 2 Type II goedgekeurd; back-uphersteltest nog aan te tonen."
+        }
+      ]
+    },
+    {
+      "id": "LEV-0003",
+      "orgId": "o1",
+      "levId": "l3",
+      "dienst": "Telemetrie van meetstations en reservoirs",
+      "soort": "OT en procesautomatisering",
+      "toegang": "Beperkte toegang",
+      "gegevens": "Geen",
+      "contract": {
+        "nr": "CTR-2022-077",
+        "einde": "d:+61"
+      },
+      "contact": {
+        "naam": "Femke Bakker",
+        "email": "femke@telmeto.voorbeeld.nl"
+      },
+      "onder": [
+        "Simverbind (mobiele datalijnen)"
+      ],
+      "f": [
+        3,
+        0,
+        4,
+        3,
+        2,
+        2
+      ],
+      "override": null,
+      "laatste": "d:-180",
+      "volgende": "d:+185",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0004",
+      "orgId": "o1",
+      "levId": "l4",
+      "dienst": "Onderhoud en storingsdienst SCADA",
+      "soort": "OT en procesautomatisering",
+      "toegang": "Beheerdersrechten",
+      "gegevens": "Geen",
+      "contract": {
+        "nr": "CTR-2021-012",
+        "einde": "d:+230"
+      },
+      "contact": {
+        "naam": "Ruud Veenstra",
+        "email": "ruud@procesbrein.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        4,
+        0,
+        4,
+        4,
+        3,
+        0
+      ],
+      "override": null,
+      "laatste": "d:-371",
+      "volgende": "d:-6",
+      "fase": "beoordeling open",
+      "historie": [
+        {
+          "op": "d:-371",
+          "door": "Sanne de Wit",
+          "score": 68,
+          "cat": "hoog",
+          "reden": "Handmatig verhoogd: vitale procesbesturing, uitval raakt de drinkwaterlevering.",
+          "override": "kritiek"
+        }
+      ]
+    },
+    {
+      "id": "LEV-0005",
+      "orgId": "o1",
+      "levId": "l5",
+      "dienst": "Salarisverwerking en personeelsdossiers",
+      "soort": "Zakelijke dienst",
+      "toegang": "Geen toegang",
+      "gegevens": "Bijzondere persoonsgegevens",
+      "contract": {
+        "nr": "CTR-2020-044",
+        "einde": "d:+95"
+      },
+      "contact": {
+        "naam": "Ilse Mulder",
+        "email": "ilse@loonwijs.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        0,
+        4,
+        2,
+        3,
+        3,
+        1
+      ],
+      "override": null,
+      "laatste": "d:-200",
+      "volgende": "d:+165",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0006",
+      "orgId": "o1",
+      "levId": "l6",
+      "dienst": "Facturatie- en incassosoftware",
+      "soort": "Cloud en SaaS",
+      "toegang": "Beperkte toegang",
+      "gegevens": "Persoonsgegevens",
+      "contract": {
+        "nr": "CTR-2024-090",
+        "einde": "d:+700"
+      },
+      "contact": {
+        "naam": "Ciara Byrne",
+        "email": "ciara@factuurstroom.voorbeeld.nl"
+      },
+      "onder": [
+        "Een Amerikaanse cloudprovider (EU-regio)"
+      ],
+      "f": [
+        2,
+        3,
+        3,
+        3,
+        1,
+        3
+      ],
+      "override": null,
+      "laatste": "d:-90",
+      "volgende": "d:+275",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0007",
+      "orgId": "o1",
+      "levId": "l7",
+      "dienst": "Onderhoud pompen en installaties",
+      "soort": "Technisch onderhoud",
+      "toegang": "Beperkte toegang",
+      "gegevens": "Geen",
+      "contract": {
+        "nr": "CTR-2019-008",
+        "einde": "d:+30"
+      },
+      "contact": {
+        "naam": "Henk Smit",
+        "email": "henk@pomptechniekoost.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        2,
+        0,
+        2,
+        2,
+        2,
+        0
+      ],
+      "override": null,
+      "laatste": "d:-400",
+      "volgende": "d:+10",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0008",
+      "orgId": "o1",
+      "levId": "l8",
+      "dienst": "Bewaking terreinen en toegangspassen",
+      "soort": "Facilitair",
+      "toegang": "Beperkte toegang",
+      "gegevens": "Persoonsgegevens",
+      "contract": {
+        "nr": "CTR-2023-061",
+        "einde": "d:+300"
+      },
+      "contact": {
+        "naam": "Mo Yilmaz",
+        "email": "mo@wachtpost.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        1,
+        2,
+        2,
+        1,
+        2,
+        0
+      ],
+      "override": null,
+      "laatste": "d:-150",
+      "volgende": "d:+215",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0009",
+      "orgId": "o1",
+      "levId": "l9",
+      "dienst": "Kantoorartikelen",
+      "soort": "Facilitair",
+      "toegang": "Geen toegang",
+      "gegevens": "Geen",
+      "contract": {
+        "nr": "CTR-2018-002",
+        "einde": "d:+120"
+      },
+      "contact": {
+        "naam": "Anja de Boer",
+        "email": "anja@kantoorhuys.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "override": null,
+      "laatste": "d:-500",
+      "volgende": "d:+230",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0010",
+      "orgId": "o1",
+      "levId": "l10",
+      "dienst": "Schoonmaak kantoren en zuiveringslocaties",
+      "soort": "Facilitair",
+      "toegang": "Geen toegang",
+      "gegevens": "Geen",
+      "contract": {
+        "nr": "CTR-2022-019",
+        "einde": "d:+250"
+      },
+      "contact": {
+        "naam": "Gert Visser",
+        "email": "gert@schoonwerk.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "override": null,
+      "laatste": "d:-300",
+      "volgende": "d:+430",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0011",
+      "orgId": "o1",
+      "levId": "l11",
+      "dienst": "Print en verzending van papieren facturen",
+      "soort": "Zakelijke dienst",
+      "toegang": "Geen toegang",
+      "gegevens": "Persoonsgegevens",
+      "contract": {
+        "nr": "CTR-2021-055",
+        "einde": "d:+180"
+      },
+      "contact": {
+        "naam": "Wim de Jong",
+        "email": "wim@eemkade.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        0,
+        3,
+        1,
+        1,
+        2,
+        0
+      ],
+      "override": null,
+      "laatste": "d:-240",
+      "volgende": "d:+125",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0012",
+      "orgId": "o1",
+      "levId": "l12",
+      "dienst": "Waterkwaliteitsanalyses met LIMS-koppeling",
+      "soort": "Zakelijke dienst",
+      "toegang": "Beperkte toegang",
+      "gegevens": "Geen",
+      "contract": {
+        "nr": "CTR-2020-071",
+        "einde": "d:+365"
+      },
+      "contact": {
+        "naam": "Noor Hendriks",
+        "email": "noor@labnorm.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        2,
+        0,
+        4,
+        3,
+        3,
+        0
+      ],
+      "override": null,
+      "laatste": "d:-45",
+      "volgende": "d:+320",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0013",
+      "orgId": "o1",
+      "levId": "l13",
+      "dienst": "Klantenservice bij piekdrukte",
+      "soort": "Zakelijke dienst",
+      "toegang": "Beperkte toegang",
+      "gegevens": "Persoonsgegevens",
+      "contract": {
+        "nr": "CTR-2025-014",
+        "einde": "d:+400"
+      },
+      "contact": {
+        "naam": "Sem Peters",
+        "email": "sem@klantlijn.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        2,
+        3,
+        1,
+        2,
+        3,
+        0
+      ],
+      "override": null,
+      "laatste": "d:-20",
+      "volgende": "d:+345",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0014",
+      "orgId": "o1",
+      "levId": "l14",
+      "dienst": "Aanleg en herstel van leidingen, GIS-uitwisseling",
+      "soort": "Technisch onderhoud",
+      "toegang": "Beperkte toegang",
+      "gegevens": "Geen",
+      "contract": {
+        "nr": "CTR-2023-102",
+        "einde": "d:+150"
+      },
+      "contact": {
+        "naam": "Joris Kok",
+        "email": "joris@veldwerkinfra.voorbeeld.nl"
+      },
+      "onder": [
+        "Graafbedrijf De Leeuw"
+      ],
+      "f": [
+        1,
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "override": null,
+      "laatste": "d:-260",
+      "volgende": "d:+105",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0015",
+      "orgId": "o1",
+      "levId": "l15",
+      "dienst": "E-mailbeveiliging en spamfilter",
+      "soort": "Cloud en SaaS",
+      "toegang": "Beperkte toegang",
+      "gegevens": "Persoonsgegevens",
+      "contract": {
+        "nr": "CTR-2024-120",
+        "einde": "d:+260"
+      },
+      "contact": {
+        "naam": "Lena Wagner",
+        "email": "lena@mailbaken.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        3,
+        2,
+        3,
+        2,
+        1,
+        1
+      ],
+      "override": null,
+      "laatste": "d:-130",
+      "volgende": "d:+235",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0016",
+      "orgId": "o1",
+      "levId": "l16",
+      "dienst": "Maatwerk storingsmeldingen-app",
+      "soort": "Softwareontwikkeling",
+      "toegang": "Beperkte toegang",
+      "gegevens": "Persoonsgegevens",
+      "contract": {
+        "nr": "CTR-2025-033",
+        "einde": "d:+330"
+      },
+      "contact": {
+        "naam": "Daan Vos",
+        "email": "daan@codekamer.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "override": null,
+      "laatste": "d:-70",
+      "volgende": "d:+295",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0017",
+      "orgId": "o1",
+      "levId": "l17",
+      "dienst": "Archivering en digitalisering papieren dossiers",
+      "soort": "Zakelijke dienst",
+      "toegang": "Geen toegang",
+      "gegevens": "Persoonsgegevens",
+      "contract": {
+        "nr": "CTR-2019-029",
+        "einde": "d:+210"
+      },
+      "contact": {
+        "naam": "Marjan Bos",
+        "email": "marjan@archiefkluis.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        0,
+        3,
+        1,
+        2,
+        1,
+        0
+      ],
+      "override": null,
+      "laatste": "d:-330",
+      "volgende": "d:+35",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0018",
+      "orgId": "o1",
+      "levId": "l18",
+      "dienst": "Levering stroom aan pompstations",
+      "soort": "Nutsvoorziening",
+      "toegang": "Geen toegang",
+      "gegevens": "Geen",
+      "contract": {
+        "nr": "CTR-2024-005",
+        "einde": "d:+40"
+      },
+      "contact": {
+        "naam": "Kees Mol",
+        "email": "kees@energiehuis.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        0,
+        0,
+        4,
+        4,
+        1,
+        0
+      ],
+      "override": "hoog",
+      "overrideReden": "Zonder stroom staan de pompstations stil; de noodaggregaten houden het 48 uur vol.",
+      "laatste": "d:-210",
+      "volgende": "d:+155",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0019",
+      "orgId": "o1",
+      "levId": "l19",
+      "dienst": "Glasvezelverbindingen tussen locaties",
+      "soort": "Telecom",
+      "toegang": "Beperkte toegang",
+      "gegevens": "Geen",
+      "contract": {
+        "nr": "CTR-2022-088",
+        "einde": "d:+600"
+      },
+      "contact": {
+        "naam": "Tessa Wouters",
+        "email": "tessa@glasnet.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        2,
+        1,
+        4,
+        4,
+        1,
+        1
+      ],
+      "override": null,
+      "laatste": "d:-100",
+      "volgende": "d:+265",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0020",
+      "orgId": "o1",
+      "levId": "l20",
+      "dienst": "E-learning bewustwording en veiligheid",
+      "soort": "Cloud en SaaS",
+      "toegang": "Geen toegang",
+      "gegevens": "Persoonsgegevens",
+      "contract": {
+        "nr": "CTR-2025-061",
+        "einde": "d:+290"
+      },
+      "contact": {
+        "naam": "Lotte Claes",
+        "email": "lotte@lerenlab.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        0,
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "override": null,
+      "laatste": null,
+      "volgende": "d:+7",
+      "fase": "nieuw",
+      "historie": []
+    },
+    {
+      "id": "LEV-0021",
+      "orgId": "o1",
+      "levId": "l21",
+      "dienst": "Lease en beheer van printers",
+      "soort": "IT-beheer",
+      "toegang": "Beperkte toegang",
+      "gegevens": "Geen",
+      "contract": {
+        "nr": "CTR-2023-014",
+        "einde": "d:+190"
+      },
+      "contact": {
+        "naam": "Ruben Dekker",
+        "email": "ruben@printvloot.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        0
+      ],
+      "override": null,
+      "laatste": "d:-280",
+      "volgende": "d:+85",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0022",
+      "orgId": "o1",
+      "levId": "l22",
+      "dienst": "Koffieautomaten en onderhoud",
+      "soort": "Facilitair",
+      "toegang": "Geen toegang",
+      "gegevens": "Geen",
+      "contract": {
+        "nr": "CTR-2017-001",
+        "einde": "d:+60"
+      },
+      "contact": {
+        "naam": "Bert Prins",
+        "email": "bert@koffiepunt.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "override": null,
+      "laatste": "d:-600",
+      "volgende": "d:+130",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0101",
+      "orgId": "o2",
+      "levId": "l1",
+      "dienst": "Beheer werkplekken en netwerk zorglocaties",
+      "soort": "IT-beheer",
+      "toegang": "Beheerdersrechten",
+      "gegevens": "Bijzondere persoonsgegevens",
+      "contract": {
+        "nr": "VZ-2024-07",
+        "einde": "d:+500"
+      },
+      "contact": {
+        "naam": "Leila Amrani",
+        "email": "leila@netvast.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        4,
+        4,
+        4,
+        3,
+        1,
+        1
+      ],
+      "override": null,
+      "laatste": "d:-256",
+      "volgende": "d:+109",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0102",
+      "orgId": "o2",
+      "levId": "l23",
+      "dienst": "Elektronisch cliëntdossier",
+      "soort": "Cloud en SaaS",
+      "toegang": "Beperkte toegang",
+      "gegevens": "Bijzondere persoonsgegevens",
+      "contract": {
+        "nr": "VZ-2022-01",
+        "einde": "d:+800"
+      },
+      "contact": {
+        "naam": "Ellen Groot",
+        "email": "ellen@zorgdossier.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        2,
+        4,
+        4,
+        4,
+        1,
+        1
+      ],
+      "override": null,
+      "laatste": "d:-80",
+      "volgende": "d:+100",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0103",
+      "orgId": "o2",
+      "levId": "l24",
+      "dienst": "Vervoer van labmonsters",
+      "soort": "Logistiek",
+      "toegang": "Geen toegang",
+      "gegevens": "Persoonsgegevens",
+      "contract": {
+        "nr": "VZ-2023-12",
+        "einde": "d:+90"
+      },
+      "contact": {
+        "naam": "Kim Jansen",
+        "email": "kim@medlab.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        0,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "override": null,
+      "laatste": "d:-140",
+      "volgende": "d:+225",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0104",
+      "orgId": "o2",
+      "levId": "l25",
+      "dienst": "Roosterplanning zorgpersoneel",
+      "soort": "Cloud en SaaS",
+      "toegang": "Beperkte toegang",
+      "gegevens": "Persoonsgegevens",
+      "contract": {
+        "nr": "VZ-2025-03",
+        "einde": "d:+340"
+      },
+      "contact": {
+        "naam": "Ahmed Bouzid",
+        "email": "ahmed@roostervast.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        0
+      ],
+      "override": null,
+      "laatste": "d:-30",
+      "volgende": "d:+335",
+      "fase": "beoordeeld",
+      "historie": []
+    },
+    {
+      "id": "LEV-0105",
+      "orgId": "o2",
+      "levId": "l9",
+      "dienst": "Kantoorartikelen",
+      "soort": "Facilitair",
+      "toegang": "Geen toegang",
+      "gegevens": "Geen",
+      "contract": {
+        "nr": "VZ-2021-02",
+        "einde": "d:+70"
+      },
+      "contact": {
+        "naam": "Anja de Boer",
+        "email": "anja@kantoorhuys.voorbeeld.nl"
+      },
+      "onder": [],
+      "f": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "override": null,
+      "laatste": "d:-410",
+      "volgende": "d:+320",
+      "fase": "beoordeeld",
+      "historie": []
+    }
+  ],
+  "vragen": [
+    {
+      "id": "q1",
+      "onderwerp": "Organisatie en verantwoordelijkheden",
+      "tekst": "Is er een aangewezen eindverantwoordelijke voor informatiebeveiliging?",
+      "type": "janee",
+      "niveau": "basis",
+      "maatregel": "Een eindverantwoordelijke voor informatiebeveiliging aanwijzen en dat schriftelijk vastleggen."
+    },
+    {
+      "id": "q2",
+      "onderwerp": "Informatiebeveiligingsbeleid",
+      "tekst": "Heeft de directie een informatiebeveiligingsbeleid vastgesteld dat minstens jaarlijks wordt herzien?",
+      "type": "janee",
+      "niveau": "volledig",
+      "maatregel": "Informatiebeveiligingsbeleid laten vaststellen door de directie, met een jaarlijkse herziening."
+    },
+    {
+      "id": "q3",
+      "onderwerp": "Certificering",
+      "tekst": "Welke certificeringen of assurance-rapporten heeft u voor de dienst die u ons levert?",
+      "type": "meer",
+      "opties": [
+        "ISO 27001",
+        "SOC 2 Type II",
+        "NEN 7510",
+        "ISAE 3402",
+        "Geen"
+      ],
+      "niveau": "basis"
+    },
+    {
+      "id": "q4",
+      "onderwerp": "Identiteits- en toegangsbeheer",
+      "tekst": "Gebruiken al uw medewerkers met toegang tot onze systemen meerfactorauthenticatie?",
+      "type": "janee",
+      "niveau": "basis",
+      "maatregel": "Meerfactorauthenticatie invoeren voor alle accounts met toegang tot onze systemen."
+    },
+    {
+      "id": "q5",
+      "onderwerp": "Identiteits- en toegangsbeheer",
+      "tekst": "Hoe vaak controleert u welke medewerkers toegang hebben tot onze omgeving?",
+      "type": "een",
+      "opties": [
+        "Maandelijks",
+        "Per kwartaal",
+        "Jaarlijks",
+        "Niet structureel"
+      ],
+      "niveau": "volledig"
+    },
+    {
+      "id": "q6",
+      "onderwerp": "Netwerkbeveiliging",
+      "tekst": "Zijn uw beheeromgevingen netwerkmatig gescheiden van kantoorsystemen?",
+      "type": "janee",
+      "niveau": "volledig",
+      "maatregel": "Beheeromgevingen netwerkmatig scheiden van kantoorsystemen."
+    },
+    {
+      "id": "q7",
+      "onderwerp": "Patch- en kwetsbaarhedenbeheer",
+      "tekst": "Binnen hoeveel dagen installeert u kritieke beveiligingsupdates?",
+      "type": "getal",
+      "eenheid": "dagen",
+      "niveau": "volledig"
+    },
+    {
+      "id": "q8",
+      "onderwerp": "Incidentmanagement",
+      "tekst": "Heeft u een incidentprocedure waarin staat dat u ons binnen 24 uur informeert over een beveiligingsincident?",
+      "type": "janee",
+      "niveau": "basis",
+      "maatregel": "Incidentprocedure aanpassen: melding aan ons binnen 24 uur na ontdekking."
+    },
+    {
+      "id": "q9",
+      "onderwerp": "Incidentmanagement",
+      "tekst": "Voeg uw incidentprocedure toe.",
+      "type": "document",
+      "categorie": "Incidentprocedure",
+      "niveau": "volledig"
+    },
+    {
+      "id": "q10",
+      "onderwerp": "Back-ups en herstel",
+      "tekst": "Worden back-ups versleuteld én offline of onveranderbaar bewaard?",
+      "type": "janee",
+      "niveau": "basis",
+      "maatregel": "Back-ups versleutelen en een offline of onveranderbare kopie bewaren."
+    },
+    {
+      "id": "q11",
+      "onderwerp": "Back-ups en herstel",
+      "tekst": "Wanneer heeft u voor het laatst een volledige hersteltest gedaan?",
+      "type": "datum",
+      "niveau": "volledig"
+    },
+    {
+      "id": "q12",
+      "onderwerp": "Continuïteitsmanagement",
+      "tekst": "Heeft u een continuïteitsplan dat het afgelopen jaar is getest?",
+      "type": "janee",
+      "niveau": "volledig",
+      "maatregel": "Continuïteitsplan testen en het testverslag aanleveren."
+    },
+    {
+      "id": "q13",
+      "onderwerp": "Personeelsbeveiliging",
+      "tekst": "Tekenen medewerkers een geheimhoudingsverklaring en volgen zij jaarlijks een bewustwordingstraining?",
+      "type": "janee",
+      "niveau": "volledig",
+      "maatregel": "Geheimhoudingsverklaring en jaarlijkse bewustwordingstraining invoeren voor alle medewerkers."
+    },
+    {
+      "id": "q14",
+      "onderwerp": "Onderaannemers",
+      "tekst": "Welke onderaannemers hebben toegang tot onze gegevens of systemen, en waarvoor?",
+      "type": "tekst",
+      "niveau": "basis"
+    },
+    {
+      "id": "q15",
+      "onderwerp": "Privacy en persoonsgegevens",
+      "tekst": "Is er een verwerkersovereenkomst met ons afgesloten die nog geldig is?",
+      "type": "janee",
+      "niveau": "volledig",
+      "maatregel": "Verwerkersovereenkomst afsluiten of vernieuwen."
+    },
+    {
+      "id": "q16",
+      "onderwerp": "Beveiligde softwareontwikkeling",
+      "tekst": "Volgt u een erkende richtlijn (zoals OWASP ASVS) bij software die u voor ons ontwikkelt?",
+      "type": "janee",
+      "niveau": "volledig",
+      "maatregel": "Een erkende richtlijn voor veilige softwareontwikkeling invoeren, zoals OWASP ASVS."
+    }
+  ],
+  "vragenlijsten": [
+    {
+      "id": "VL-0001",
+      "dossierId": "LEV-0001",
+      "niveau": "volledig",
+      "status": "uitgenodigd",
+      "verstuurd": "d:-9",
+      "ingediend": null,
+      "antwoorden": {
+        "q1": {
+          "waarde": "ja",
+          "toelichting": ""
+        },
+        "q3": {
+          "waarde": [
+            "ISO 27001"
+          ],
+          "toelichting": ""
+        },
+        "q4": {
+          "waarde": "ja",
+          "toelichting": ""
+        }
+      }
+    },
+    {
+      "id": "VL-0004",
+      "dossierId": "LEV-0004",
+      "niveau": "volledig",
+      "status": "ingediend",
+      "verstuurd": "d:-34",
+      "ingediend": "d:-3",
+      "antwoorden": {
+        "q1": {
+          "waarde": "ja",
+          "toelichting": ""
+        },
+        "q2": {
+          "waarde": "ja",
+          "toelichting": ""
+        },
+        "q3": {
+          "waarde": [
+            "ISO 27001"
+          ],
+          "toelichting": "Nieuw certificaat sinds oktober."
+        },
+        "q4": {
+          "waarde": "gedeeltelijk",
+          "toelichting": "MFA op VPN, nog niet op de lokale engineeringstations."
+        },
+        "q5": {
+          "waarde": "Jaarlijks",
+          "toelichting": ""
+        },
+        "q6": {
+          "waarde": "ja",
+          "toelichting": ""
+        },
+        "q7": {
+          "waarde": 45,
+          "toelichting": "Updates volgen het onderhoudsvenster van de installatie."
+        },
+        "q8": {
+          "waarde": "ja",
+          "toelichting": ""
+        },
+        "q9": {
+          "waarde": null,
+          "toelichting": "Wordt nagestuurd."
+        },
+        "q10": {
+          "waarde": "nee",
+          "toelichting": "Projectbestanden staan op een NAS op kantoor zonder offline kopie."
+        },
+        "q11": {
+          "waarde": "d:-420",
+          "toelichting": ""
+        },
+        "q12": {
+          "waarde": "gedeeltelijk",
+          "toelichting": "Plan bestaat, laatste test is van vorig jaar."
+        },
+        "q13": {
+          "waarde": "ja",
+          "toelichting": ""
+        },
+        "q14": {
+          "waarde": "Geen.",
+          "toelichting": ""
+        },
+        "q15": {
+          "waarde": "nvt",
+          "toelichting": "Wij verwerken geen persoonsgegevens voor Eemdal."
+        },
+        "q16": {
+          "waarde": "nvt",
+          "toelichting": ""
+        }
+      }
+    },
+    {
+      "id": "VL-0002",
+      "dossierId": "LEV-0002",
+      "niveau": "volledig",
+      "status": "beoordeeld",
+      "verstuurd": "d:-95",
+      "ingediend": "d:-71",
+      "antwoorden": null
+    },
+    {
+      "id": "VL-0101",
+      "dossierId": "LEV-0101",
+      "niveau": "volledig",
+      "status": "beoordeeld",
+      "verstuurd": "d:-290",
+      "ingediend": "d:-262",
+      "antwoorden": {
+        "q1": {
+          "waarde": "ja",
+          "toelichting": ""
+        },
+        "q2": {
+          "waarde": "ja",
+          "toelichting": "Beleid vastgesteld door de directie in januari."
+        },
+        "q3": {
+          "waarde": [
+            "ISO 27001"
+          ],
+          "toelichting": ""
+        },
+        "q4": {
+          "waarde": "ja",
+          "toelichting": ""
+        },
+        "q5": {
+          "waarde": "Per kwartaal",
+          "toelichting": ""
+        },
+        "q6": {
+          "waarde": "ja",
+          "toelichting": "Aparte beheer-VLAN met jumphosts."
+        },
+        "q7": {
+          "waarde": 14,
+          "toelichting": ""
+        },
+        "q8": {
+          "waarde": "ja",
+          "toelichting": ""
+        },
+        "q10": {
+          "waarde": "ja",
+          "toelichting": "Versleuteld, met een onveranderbare kopie bij Kroonwolk."
+        },
+        "q11": {
+          "waarde": "d:-300",
+          "toelichting": ""
+        },
+        "q12": {
+          "waarde": "ja",
+          "toelichting": ""
+        },
+        "q13": {
+          "waarde": "ja",
+          "toelichting": ""
+        },
+        "q14": {
+          "waarde": "Kroonwolk Hosting, voor de opslag van back-ups.",
+          "toelichting": ""
+        },
+        "q15": {
+          "waarde": "ja",
+          "toelichting": ""
+        },
+        "q16": {
+          "waarde": "nvt",
+          "toelichting": ""
+        }
+      }
+    }
+  ],
+  "documenten": [
+    {
+      "id": "D-101",
+      "levId": "l1",
+      "naam": "ISO27001-certificaat-NetVast.pdf",
+      "categorie": "ISO-certificaat",
+      "grootte": 412000,
+      "geupload": "d:-300",
+      "vervalt": "d:+64",
+      "gedeeldMet": [
+        "o1",
+        "o2"
+      ],
+      "beoordeling": {
+        "o1": {
+          "status": "goedgekeurd",
+          "door": "Sanne de Wit",
+          "op": "d:-290"
+        },
+        "o2": {
+          "status": "goedgekeurd",
+          "door": "Pieter Hoekstra",
+          "op": "d:-260"
+        }
+      },
+      "uitlezing": null
+    },
+    {
+      "id": "D-102",
+      "levId": "l1",
+      "naam": "Incidentprocedure-v3.pdf",
+      "categorie": "Incidentprocedure",
+      "grootte": 238000,
+      "geupload": "d:-270",
+      "vervalt": null,
+      "gedeeldMet": [
+        "o2"
+      ],
+      "beoordeling": {
+        "o2": {
+          "status": "goedgekeurd",
+          "door": "Pieter Hoekstra",
+          "op": "d:-258"
+        }
+      },
+      "uitlezing": null
+    },
+    {
+      "id": "D-103",
+      "levId": "l1",
+      "naam": "Pentestrapport-2026-Q2.pdf",
+      "categorie": "Pentest-rapport",
+      "grootte": 1830000,
+      "geupload": "d:-140",
+      "vervalt": null,
+      "gedeeldMet": [],
+      "beoordeling": {},
+      "uitlezing": null
+    },
+    {
+      "id": "D-201",
+      "levId": "l2",
+      "naam": "SOC2-TypeII-Kroonwolk-2026.pdf",
+      "categorie": "SOC-rapport",
+      "grootte": 2640000,
+      "geupload": "d:-75",
+      "vervalt": "d:+290",
+      "gedeeldMet": [
+        "o1"
+      ],
+      "beoordeling": {
+        "o1": {
+          "status": "goedgekeurd",
+          "door": "Sanne de Wit",
+          "op": "d:-62"
+        }
+      },
+      "uitlezing": null
+    },
+    {
+      "id": "D-202",
+      "levId": "l2",
+      "naam": "Verwerkersovereenkomst-Eemdal.pdf",
+      "categorie": "Verwerkersovereenkomst",
+      "grootte": 310000,
+      "geupload": "d:-500",
+      "vervalt": "d:+520",
+      "gedeeldMet": [
+        "o1"
+      ],
+      "beoordeling": {
+        "o1": {
+          "status": "goedgekeurd",
+          "door": "Sanne de Wit",
+          "op": "d:-498"
+        }
+      },
+      "uitlezing": null
+    },
+    {
+      "id": "D-203",
+      "levId": "l2",
+      "naam": "Hersteltest-back-up-oktober.pdf",
+      "categorie": "Overig bewijsstuk",
+      "grootte": 190000,
+      "geupload": "d:-4",
+      "vervalt": null,
+      "gedeeldMet": [
+        "o1"
+      ],
+      "beoordeling": {},
+      "uitlezing": null
+    },
+    {
+      "id": "D-301",
+      "levId": "l3",
+      "naam": "Pentest-telemetrieplatform.pdf",
+      "categorie": "Pentest-rapport",
+      "grootte": 2210000,
+      "geupload": "d:-40",
+      "vervalt": null,
+      "gedeeldMet": [
+        "o1"
+      ],
+      "beoordeling": {
+        "o1": {
+          "status": "gecontroleerd",
+          "door": "Sanne de Wit",
+          "op": "d:-35"
+        }
+      },
+      "uitlezing": null
+    },
+    {
+      "id": "D-401",
+      "levId": "l4",
+      "naam": "Certificaat ISMS Procesbrein 2026.pdf",
+      "categorie": "ISO-certificaat",
+      "grootte": 520000,
+      "geupload": "d:-3",
+      "vervalt": null,
+      "gedeeldMet": [
+        "o1"
+      ],
+      "beoordeling": {},
+      "uitlezing": {
+        "houder": "Procesbrein Automatisering B.V.",
+        "nummer": "IS 771204",
+        "instelling": "Certivalt Nederland",
+        "afgifte": "d:-40",
+        "vervalt": "d:+1055",
+        "scope": "Ontwerp, onderhoud en storingsdienst van procesautomatisering voor de water- en energiesector",
+        "zekerheid": 0.93,
+        "bevestigd": false
+      }
+    },
+    {
+      "id": "D-501",
+      "levId": "l5",
+      "naam": "ISO27001-Loonwijs-2023.pdf",
+      "categorie": "ISO-certificaat",
+      "grootte": 380000,
+      "geupload": "d:-1100",
+      "vervalt": "d:-12",
+      "gedeeldMet": [
+        "o1"
+      ],
+      "beoordeling": {
+        "o1": {
+          "status": "goedgekeurd",
+          "door": "Sanne de Wit",
+          "op": "d:-1090"
+        }
+      },
+      "uitlezing": null
+    },
+    {
+      "id": "D-601",
+      "levId": "l6",
+      "naam": "ISO27001-Factuurstroom.pdf",
+      "categorie": "ISO-certificaat",
+      "grootte": 402000,
+      "geupload": "d:-200",
+      "vervalt": "d:+500",
+      "gedeeldMet": [
+        "o1"
+      ],
+      "beoordeling": {
+        "o1": {
+          "status": "goedgekeurd",
+          "door": "Sanne de Wit",
+          "op": "d:-95"
+        }
+      },
+      "uitlezing": null
+    },
+    {
+      "id": "D-1201",
+      "levId": "l12",
+      "naam": "Back-upbeleid-Labnorm.docx",
+      "categorie": "Back-upbeleid",
+      "grootte": 88000,
+      "geupload": "d:-50",
+      "vervalt": null,
+      "gedeeldMet": [
+        "o1"
+      ],
+      "beoordeling": {
+        "o1": {
+          "status": "afgekeurd",
+          "door": "Sanne de Wit",
+          "op": "d:-45",
+          "notitie": "Geen offline of onveranderbare kopie beschreven."
+        }
+      },
+      "uitlezing": null
+    },
+    {
+      "id": "D-1501",
+      "levId": "l15",
+      "naam": "SOC2-Mailbaken-2025.pdf",
+      "categorie": "SOC-rapport",
+      "grootte": 3100000,
+      "geupload": "d:-335",
+      "vervalt": "d:+30",
+      "gedeeldMet": [
+        "o1"
+      ],
+      "beoordeling": {
+        "o1": {
+          "status": "goedgekeurd",
+          "door": "Sanne de Wit",
+          "op": "d:-130"
+        }
+      },
+      "uitlezing": null
+    },
+    {
+      "id": "D-1901",
+      "levId": "l19",
+      "naam": "Continuiteitsplan-Glasnet.pdf",
+      "categorie": "Continuïteitsplan",
+      "grootte": 640000,
+      "geupload": "d:-110",
+      "vervalt": "d:+255",
+      "gedeeldMet": [
+        "o1"
+      ],
+      "beoordeling": {
+        "o1": {
+          "status": "goedgekeurd",
+          "door": "Sanne de Wit",
+          "op": "d:-100"
+        }
+      },
+      "uitlezing": null
+    },
+    {
+      "id": "D-1301",
+      "levId": "l13",
+      "naam": "Privacyverklaring-Klantlijn.pdf",
+      "categorie": "Privacydocumentatie",
+      "grootte": 150000,
+      "geupload": "d:-25",
+      "vervalt": null,
+      "gedeeldMet": [
+        "o1"
+      ],
+      "beoordeling": {
+        "o1": {
+          "status": "in behandeling",
+          "door": "Sanne de Wit",
+          "op": "d:-20"
+        }
+      },
+      "uitlezing": null
+    },
+    {
+      "id": "D-2301",
+      "levId": "l23",
+      "naam": "NEN7510-Zorgdossier.pdf",
+      "categorie": "ISO-certificaat",
+      "grootte": 450000,
+      "geupload": "d:-90",
+      "vervalt": "d:+640",
+      "gedeeldMet": [
+        "o2"
+      ],
+      "beoordeling": {
+        "o2": {
+          "status": "goedgekeurd",
+          "door": "Pieter Hoekstra",
+          "op": "d:-80"
+        }
+      },
+      "uitlezing": null
+    }
+  ],
+  "acties": [
+    {
+      "id": "VA-001",
+      "dossierId": "LEV-0004",
+      "omschrijving": "MFA invoeren op alle engineeringstations met toegang tot de SCADA-omgeving",
+      "categorie": "Toegangsbeheer",
+      "prioriteit": "hoog",
+      "verantwoordelijke": "Ruud Veenstra (Procesbrein)",
+      "deadline": "d:-5",
+      "bewijs": "Configuratieoverzicht MFA en lijst van accounts",
+      "status": "in uitvoering",
+      "hercontrole": "d:+25",
+      "bron": {
+        "vlId": "VL-0004",
+        "vraagId": "q4"
+      },
+      "opmerkingen": [
+        {
+          "op": "d:-20",
+          "door": "Ruud Veenstra",
+          "tekst": "Twee van de vijf stations zijn omgezet."
+        }
+      ]
+    },
+    {
+      "id": "VA-002",
+      "dossierId": "LEV-0005",
+      "omschrijving": "Verlopen ISO 27001-certificaat vervangen door het nieuwe certificaat",
+      "categorie": "Certificering",
+      "prioriteit": "hoog",
+      "verantwoordelijke": "Ilse Mulder (Loonwijs)",
+      "deadline": "d:+10",
+      "bewijs": "Geldig ISO 27001-certificaat",
+      "status": "wacht op bewijs",
+      "hercontrole": "d:+12",
+      "opmerkingen": []
+    },
+    {
+      "id": "VA-003",
+      "dossierId": "LEV-0001",
+      "omschrijving": "Periodieke review van beheeraccounts op de Eemdal-omgeving aantoonbaar maken",
+      "categorie": "Toegangsbeheer",
+      "prioriteit": "gemiddeld",
+      "verantwoordelijke": "Leila Amrani (NetVast)",
+      "deadline": "d:+21",
+      "bewijs": "Verslag van de laatste kwartaalreview",
+      "status": "toegewezen",
+      "hercontrole": "d:+28",
+      "opmerkingen": []
+    },
+    {
+      "id": "VA-004",
+      "dossierId": "LEV-0003",
+      "omschrijving": "Twee hoge bevindingen uit de pentest herstellen en laten hertesten",
+      "categorie": "Kwetsbaarhedenbeheer",
+      "prioriteit": "hoog",
+      "verantwoordelijke": "Femke Bakker (Telmeto)",
+      "deadline": "d:+30",
+      "bewijs": "Hertestverklaring van de pentester",
+      "status": "in uitvoering",
+      "hercontrole": "d:+40",
+      "opmerkingen": []
+    },
+    {
+      "id": "VA-005",
+      "dossierId": "LEV-0013",
+      "omschrijving": "Verwerkersovereenkomst afsluiten voor de klantenservicedienst",
+      "categorie": "Privacy",
+      "prioriteit": "kritiek",
+      "verantwoordelijke": "Sanne de Wit",
+      "deadline": "d:+3",
+      "bewijs": "Getekende verwerkersovereenkomst",
+      "status": "nieuw",
+      "hercontrole": "d:+5",
+      "opmerkingen": []
+    },
+    {
+      "id": "VA-006",
+      "dossierId": "LEV-0002",
+      "omschrijving": "Geslaagde hersteltest van de back-ups aantonen",
+      "categorie": "Back-ups en herstel",
+      "prioriteit": "gemiddeld",
+      "verantwoordelijke": "Bram Kuipers (Kroonwolk)",
+      "deadline": "d:+15",
+      "bewijs": "Verslag van de hersteltest",
+      "status": "ter controle",
+      "hercontrole": "d:+15",
+      "bewijsDoc": "D-203",
+      "opmerkingen": [
+        {
+          "op": "d:-4",
+          "door": "Bram Kuipers",
+          "tekst": "Verslag van de test van 14 oktober toegevoegd."
+        }
+      ]
+    },
+    {
+      "id": "VA-007",
+      "dossierId": "LEV-0016",
+      "omschrijving": "Secure-developmentrichtlijn vastleggen voor de storingsmeldingen-app",
+      "categorie": "Softwareontwikkeling",
+      "prioriteit": "laag",
+      "verantwoordelijke": "Daan Vos (Codekamer)",
+      "deadline": "d:+60",
+      "bewijs": "Vastgestelde richtlijn",
+      "status": "toegewezen",
+      "hercontrole": "d:+70",
+      "opmerkingen": []
+    },
+    {
+      "id": "VA-008",
+      "dossierId": "LEV-0012",
+      "omschrijving": "Back-upbeleid aanvullen met een offline of onveranderbare kopie",
+      "categorie": "Back-ups en herstel",
+      "prioriteit": "hoog",
+      "verantwoordelijke": "Noor Hendriks (Labnorm)",
+      "deadline": "d:-2",
+      "bewijs": "Herzien back-upbeleid",
+      "status": "in uitvoering",
+      "hercontrole": "d:+10",
+      "opmerkingen": []
+    },
+    {
+      "id": "VA-009",
+      "dossierId": "LEV-0019",
+      "omschrijving": "Tweede, fysiek gescheiden verbinding naar het hoofdkantoor",
+      "categorie": "Continuïteit",
+      "prioriteit": "gemiddeld",
+      "verantwoordelijke": "Tessa Wouters (Glasnet)",
+      "deadline": "d:-30",
+      "bewijs": "Opleverrapport tracé",
+      "status": "afgerond",
+      "hercontrole": null,
+      "opmerkingen": []
+    },
+    {
+      "id": "VA-101",
+      "dossierId": "LEV-0103",
+      "omschrijving": "Versleutelde opslag van ritgegevens met cliëntnamen",
+      "categorie": "Privacy",
+      "prioriteit": "gemiddeld",
+      "verantwoordelijke": "Kim Jansen (Medlab)",
+      "deadline": "d:+40",
+      "bewijs": "Beschrijving van de maatregel",
+      "status": "toegewezen",
+      "hercontrole": "d:+45",
+      "opmerkingen": []
+    }
+  ],
+  "audit": [
+    {
+      "orgId": "o1",
+      "op": "d:-3",
+      "wie": "Ruud Veenstra (leverancier)",
+      "wat": "Vragenlijst VL-0004 ingediend",
+      "dossierId": "LEV-0004"
+    },
+    {
+      "orgId": "o1",
+      "op": "d:-3",
+      "wie": "Ruud Veenstra (leverancier)",
+      "wat": "Document D-401 geüpload en gedeeld",
+      "dossierId": "LEV-0004"
+    },
+    {
+      "orgId": "o1",
+      "op": "d:-4",
+      "wie": "Bram Kuipers (leverancier)",
+      "wat": "Bewijs aangeleverd bij VA-006",
+      "dossierId": "LEV-0002"
+    },
+    {
+      "orgId": "o1",
+      "op": "d:-9",
+      "wie": "Sanne de Wit",
+      "wat": "Uitnodiging vragenlijst verstuurd naar NetVast Beheer",
+      "dossierId": "LEV-0001"
+    },
+    {
+      "orgId": "o1",
+      "op": "d:-12",
+      "wie": "Systeem",
+      "wat": "Certificaat D-501 van Loonwijs Salaris is verlopen",
+      "dossierId": "LEV-0005"
+    },
+    {
+      "orgId": "o1",
+      "op": "d:-20",
+      "wie": "Sanne de Wit",
+      "wat": "Beoordeling LEV-0013 afgerond",
+      "dossierId": "LEV-0013"
+    },
+    {
+      "orgId": "o2",
+      "op": "d:-30",
+      "wie": "Pieter Hoekstra",
+      "wat": "Beoordeling LEV-0104 afgerond",
+      "dossierId": "LEV-0104"
+    }
+  ],
+  "ingelogdAls": null,
+  "pogingen": 0,
+  "teller": 200
+}

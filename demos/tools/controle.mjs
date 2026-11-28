@@ -1,4 +1,4 @@
-// Controleert de vier demo's voordat je ze live zet.
+// Controleert de vijf demo's voordat je ze live zet.
 //
 //   npm run check
 //
@@ -17,7 +17,7 @@ const fout = (t) => { console.log(`  FOUT  ${t}`); fouten++; };
 const let_op = (t) => { console.log(`  let op ${t}`); waarschuwingen++; };
 const kop = (t) => console.log(`\n${t}`);
 
-const DEMOS = ['koffie', 'portaal', 'planning', 'vloot'];
+const DEMOS = ['koffie', 'portaal', 'planning', 'vloot', 'keten'];
 
 /* --- 1. staat alles er? --- */
 kop('Bestanden');
@@ -29,7 +29,7 @@ for (const d of DEMOS) {
 for (const p of ['index.html', 'server.js', 'gedeeld/demobalk.css', 'gedeeld/demobalk.js']) {
   if (!existsSync(join(WORTEL, p))) fout(`${p} ontbreekt`);
 }
-if (!fouten) ok(`vier demo's compleet`);
+if (!fouten) ok(`${DEMOS.length} demo's compleet`);
 
 /* --- 2. is de json geldig? --- */
 kop('Gegevens');
@@ -133,6 +133,45 @@ await new Promise((klaar) => {
       const j = await (await fetch(`${basis}/api/portaal/dossier?klant=k2`, { headers: { cookie: koekje } })).json();
       j.fout ? ok('portaal weigert het dossier van een ander') : fout('portaal gaf het dossier van een andere klant vrij');
     } catch (e) { fout(`portaal rechten: ${e.message}`); }
+
+    // het leveranciersplatform: geen klant mag bij een andere klant, en een
+    // dossier van een ander moet er hetzelfde uitzien als een dat niet bestaat
+    try {
+      const post = (pad, body, koekje) => fetch(`${basis}/api/keten/${pad}`, {
+        method: 'POST', headers: { 'content-type': 'application/json', ...(koekje ? { cookie: koekje } : {}) }, body: JSON.stringify(body)
+      });
+      const zonder = await fetch(`${basis}/api/keten/dashboard`);
+      zonder.status === 401 ? ok('keten weigert zonder inlog') : fout(`keten gaf ${zonder.status} zonder inlog`);
+
+      const a = await post('inloggen', { email: 'sanne@eemdal.voorbeeld.nl', wachtwoord: 'welkom' });
+      const koekje = (a.headers.get('set-cookie') || '').split(';')[0];
+      const inlog = await a.json();
+      if (inlog.ik && inlog.ik.wachtwoord !== undefined) fout('keten stuurt een wachtwoord terug');
+      const haal = async (pad) => { const x = await fetch(`${basis}/api/keten/${pad}`, { headers: { cookie: koekje } }); return [x.status, await x.json()]; };
+      const [s1, eigen] = await haal('dossier?id=LEV-0001');
+      const [s2, ander] = await haal('dossier?id=LEV-0101');
+      const [s3, nergens] = await haal('dossier?id=LEV-9999');
+      s1 === 200 && eigen.dossier ? ok('keten opent een eigen dossier') : fout('keten opent een eigen dossier niet');
+      s2 === 404 && !ander.dossier ? ok('keten weigert het dossier van een andere klant') : fout('keten gaf een dossier van een andere klant vrij');
+      s2 === s3 && ander.fout.replace('LEV-0101', 'X') === nergens.fout.replace('LEV-9999', 'X') ? ok('weigering verraadt niet of het dossier bestaat') : fout('weigering verschilt van "bestaat niet"');
+      const [, lijst] = await haal('leveranciers');
+      lijst.rijen.every((r) => !r.id.startsWith('LEV-01')) ? ok('leverancierslijst bevat alleen eigen dossiers') : fout('leverancierslijst lekt dossiers van een andere klant');
+      const [, docs] = await haal('documenten');
+      docs.documenten.some((d) => d.id === 'D-102') ? fout('niet-gedeeld document zichtbaar') : ok('niet-gedeelde documenten blijven onzichtbaar');
+      const csv = await (await fetch(`${basis}/api/keten/export?soort=leveranciers`, { headers: { cookie: koekje } })).text();
+      !csv.includes('Zorgdossier') && csv.includes('NetVast') ? ok('export blijft binnen de eigen organisatie') : fout('export bevat gegevens van een andere klant');
+
+      const b = await post('inloggen', { email: 'joost@eemdal.voorbeeld.nl', wachtwoord: 'welkom' });
+      const auditor = (b.headers.get('set-cookie') || '').split(';')[0];
+      (await post('dossier/archiveren', { id: 'LEV-0009' }, auditor)).status === 403 ? ok('auditor kan niets wijzigen') : fout('auditor kon iets wijzigen');
+
+      const c = await post('inloggen', { email: 'leila@netvast.voorbeeld.nl', wachtwoord: 'welkom' });
+      const leverancier = (c.headers.get('set-cookie') || '').split(';')[0];
+      const geen = await fetch(`${basis}/api/keten/dossier?id=LEV-0001`, { headers: { cookie: leverancier } });
+      geen.status === 403 ? ok('leverancier ziet zijn eigen risicoscore niet') : fout('leverancier kon een klantdossier openen');
+      const vl = await fetch(`${basis}/api/keten/lev/vragenlijst?id=VL-0004`, { headers: { cookie: leverancier } });
+      vl.status === 404 ? ok('leverancier ziet geen vragenlijst van een ander') : fout('leverancier opende de vragenlijst van een ander');
+    } catch (e) { fout(`keten: ${e.message}`); }
 
     // de stroom van het dashboard moet meteen iets sturen.
     // Een stroom die open blijft staan houdt bij het afsluiten een handle

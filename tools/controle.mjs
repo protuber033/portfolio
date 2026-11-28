@@ -189,9 +189,27 @@ await new Promise((klaar) => {
       ['scan weigert het metadata-adres van de host', '169.254.169.254', 'netwerk'],
       ['scan weigert een ander soort adres', 'file:///etc/passwd', 'http of https']
     ];
+    /* De poortwachter zit vóór de scan, dus deze controle moet zich eerst
+       gedragen als een bezoeker: de contactpagina openen, het bewijsje
+       aannemen en even wachten. Zonder dat zou hier alleen bewezen worden dat
+       de poort dicht zit, en niet meer of de bewaking op het adres zelf nog
+       werkt — en dat is juist het stuk dat ertoe doet. */
+    let bewijs = '';
+    try {
+      const pagina = await fetch(basis + '/contact/', {
+        signal: AbortSignal.timeout(8000),
+        headers: { 'x-forwarded-for': '198.51.100.7' }
+      });
+      bewijs = (pagina.headers.get('set-cookie') || '').split(';')[0];
+      await new Promise((r) => setTimeout(r, 1700));
+    } catch { /* dan valt het hieronder vanzelf op */ }
+
     for (const [wat, adres, moet] of weigeringen) {
       try {
-        const a = await fetch(`${basis}/api/scan?url=${encodeURIComponent(adres)}`, { signal: AbortSignal.timeout(10000) });
+        const a = await fetch(`${basis}/api/scan?url=${encodeURIComponent(adres)}`, {
+          signal: AbortSignal.timeout(10000),
+          headers: { 'x-forwarded-for': '198.51.100.7', cookie: bewijs }
+        });
         const tekst = await a.text();
         if (tekst.includes(moet)) ok(wat);
         else fout(`${wat}: kreeg "${tekst.slice(0, 100).replace(/\n/g, ' ')}"`);
@@ -260,6 +278,57 @@ await new Promise((klaar) => {
       }
     } catch (e) {
       fout(`te groot verzoek: de server antwoordde niet meer (${e.message})`);
+    }
+
+    /* De poortwachter. Twee dingen moeten tegelijk waar blijven, en de
+       tweede is de makkelijkste om per ongeluk te slopen:
+         - een scanner die adressen afgaat wordt buitengesloten
+         - een zoekmachine die een oud adres ophaalt NIET
+       Daarom staat allebei hier, en wordt het elke keer opnieuw gedraaid. */
+    const alsIP = (ip, extra) => ({
+      redirect: 'manual',
+      signal: AbortSignal.timeout(8000),
+      headers: { 'x-forwarded-for': ip, ...(extra || {}) }
+    });
+    try {
+      // een zoekmachine die tien verdwenen projectpagina's ophaalt
+      const bot = { 'user-agent': 'Mozilla/5.0 (compatible; Googlebot/2.1)' };
+      for (let i = 0; i < 10; i++) {
+        await fetch(basis + '/werk/weg-' + i + '/', alsIP('66.249.66.9', bot));
+      }
+      const naBot = await fetch(basis + '/sitemap.xml', alsIP('66.249.66.9', bot));
+      if (naBot.status === 200) ok('zoekmachine met oude adressen blijft welkom (200)');
+      else fout(`zoekmachine buitengesloten na oude adressen: ${naBot.status} — dit kost je vindbaarheid`);
+
+      // een scanner die naar wachtwoordbestanden zoekt
+      const jacht = ['/.env', '/.git/config', '/.aws/credentials', '/wp-config.php.bak',
+        '/secrets.json', '/mysqldump.bak', '/phpmyadmin/', '/config.yml'];
+      for (const pad of jacht) await fetch(basis + pad, alsIP('203.0.113.55'));
+      const naScanner = await fetch(basis + '/', alsIP('203.0.113.55'));
+      if (naScanner.status === 403) ok('scanner na acht pogingen buitengesloten (403)');
+      else fout(`scanner mag nog gewoon binnen: ${naScanner.status}, verwachtte 403`);
+    } catch (e) {
+      fout(`poortwachter: geen antwoord (${e.message})`);
+    }
+
+    // de sitescan mag niet zomaar door een programma te gebruiken zijn
+    try {
+      const kaal = await fetch(basis + '/api/scan?url=example.com', alsIP('203.0.113.60'));
+      const tekst = await kaal.text();
+      if (kaal.status === 403 && tekst.includes('contactpagina')) {
+        ok('sitescan vraagt eerst om de contactpagina (403)');
+      } else {
+        fout(`sitescan zonder bewijs: kreeg ${kaal.status}`);
+      }
+      const pagina = await fetch(basis + '/contact/', alsIP('203.0.113.61'));
+      const koekje = pagina.headers.get('set-cookie') || '';
+      if (koekje.startsWith('bewijs=') && koekje.includes('HttpOnly') && koekje.includes('Path=/api/scan')) {
+        ok('contactpagina geeft het bewijsje mee (HttpOnly, alleen naar de scan)');
+      } else {
+        fout('contactpagina geeft geen bruikbaar bewijsje mee — dan werkt de scan voor niemand');
+      }
+    } catch (e) {
+      fout(`sitescan-poort: geen antwoord (${e.message})`);
     }
 
     // tekst hoort ingepakt over de lijn te gaan

@@ -1,4 +1,4 @@
-// Vier werkende demo's onder één server.
+// Vijf werkende demo's onder één server.
 //
 // Het idee: iedere bezoeker krijgt zijn eigen kopie van de gegevens. Wie iets
 // in een winkelwagen legt of een klus verplaatst, verandert dus niets voor de
@@ -32,7 +32,7 @@ const TYPES = {
   '.txt': 'text/plain; charset=utf-8'
 };
 
-const DEMOS = ['koffie', 'portaal', 'planning', 'vloot'];
+const DEMOS = ['koffie', 'portaal', 'planning', 'vloot', 'keten'];
 
 // de uitgangssituatie, één keer van schijf gelezen
 const ZAAD = Object.fromEntries(DEMOS.map((d) => [
@@ -108,14 +108,15 @@ async function lichaam(req, max = 64 * 1024) {
   try { return JSON.parse(Buffer.concat(stukken).toString('utf8')); } catch { return {}; }
 }
 
-/* ---------- de vier demo's ---------- */
+/* ---------- de vijf demo's ---------- */
 
 import { koffie } from './tools/koffie.mjs';
 import { portaal } from './tools/portaal.mjs';
 import { planning } from './tools/planning.mjs';
 import { vloot } from './tools/vloot.mjs';
+import { keten } from './tools/keten.mjs';
 
-const AFHANDELAARS = { koffie, portaal, planning, vloot };
+const AFHANDELAARS = { koffie, portaal, planning, vloot, keten };
 
 /* ---------- statische bestanden ---------- */
 
@@ -154,10 +155,16 @@ async function statisch(req, res, rel) {
     const mag = INPAKBAAR.has(ext) && inhoud.length > 1024 &&
       /\bgzip\b/.test(String(req.headers['accept-encoding'] || ''));
     if (mag) {
-      if (!pakket.has(rel)) pakket.set(rel, gzipSync(inhoud, { level: 6 }));
+      // opnieuw inpakken als het bestand is veranderd, anders blijft de
+      // gzip-versie van vóór de aanpassing eindeloos hangen
+      let p = pakket.get(rel);
+      if (!p || !p.bron.equals(inhoud)) {
+        p = { bron: inhoud, gz: gzipSync(inhoud, { level: 6 }) };
+        pakket.set(rel, p);
+      }
       koppen['content-encoding'] = 'gzip';
       koppen.vary = 'accept-encoding';
-      res.writeHead(200, koppen).end(pakket.get(rel));
+      res.writeHead(200, koppen).end(p.gz);
     } else {
       res.writeHead(200, koppen).end(inhoud);
     }

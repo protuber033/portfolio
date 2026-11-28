@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { scanStroom } from './tools/sitescan.mjs';
 import { beheerRoute } from './tools/beheer-routes.mjs';
 import { doorsturen } from './tools/doorsturen.mjs';
+import { geweerd, strafpunt, magScannen, bewijsZetten } from './tools/poortwachter.mjs';
 import { gzipSync, brotliCompressSync, constants as zlibConstants } from 'node:zlib';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
@@ -24,41 +25,30 @@ const TYPES = {
 };
 
 /* De sitescan achter de contactpagina. Hij haalt op verzoek een vreemde site
-   op, dus hij is begrensd: een bezoeker mag er een handvol per tien minuten,
-   anders is het een gratis meetdienst voor iemand anders. De toetsing van het
-   adres zelf zit in tools/sitescan.mjs. */
-const scanGeheugen = new Map();
-const SCAN_MAX = 12;
-const SCAN_VENSTER = 10 * 60 * 1000;
-
-function magScannen(ip) {
-  const nu = Date.now();
-  const eerder = (scanGeheugen.get(ip) || []).filter((t) => nu - t < SCAN_VENSTER);
-  if (eerder.length >= SCAN_MAX) return false;
-  eerder.push(nu);
-  if (scanGeheugen.size > 5000) scanGeheugen.clear();
-  scanGeheugen.set(ip, eerder);
-  return true;
-}
-
-function bezoekerIP(req) {
-  const doorgegeven = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-  return doorgegeven || req.socket.remoteAddress || 'onbekend';
-}
+   op, dus wie er gebruik van maakt en hoe vaak wordt bewaakt in
+   tools/poortwachter.mjs. De toetsing van het adres zelf zit in
+   tools/sitescan.mjs. */
 
 async function scanAfhandelen(req, res, url) {
   const adres = (url.searchParams.get('url') || '').trim();
   const regel = (o) => res.write(JSON.stringify(o) + '\n');
 
-  if (!adres || adres.length > 300) {
-    res.writeHead(400, { 'content-type': 'application/x-ndjson; charset=utf-8' });
-    regel({ soort: 'fout', bericht: 'Vul een webadres in, bijvoorbeeld jouwbedrijf.nl' });
+  /* Eerst de poortwachter, dan pas kijken wat er gevraagd wordt. Andersom
+     telde een verzoek zonder adres niet mee, en kon iemand /api/scan eindeloos
+     blijven aanroepen zonder ooit tegen een grens te lopen. Het veld op de
+     contactpagina staat een lege verzending niet toe, dus het kost een
+     bezoeker in de praktijk niets. */
+  const oordeel = magScannen(req);
+  if (!oordeel.mag) {
+    res.writeHead(oordeel.status, { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store' });
+    regel({ soort: 'fout', bericht: oordeel.reden });
     res.end();
     return;
   }
-  if (!magScannen(bezoekerIP(req))) {
-    res.writeHead(429, { 'content-type': 'application/x-ndjson; charset=utf-8' });
-    regel({ soort: 'fout', bericht: 'Je hebt er net een paar achter elkaar gedaan. Over tien minuten mag het weer.' });
+
+  if (!adres || adres.length > 300) {
+    res.writeHead(400, { 'content-type': 'application/x-ndjson; charset=utf-8' });
+    regel({ soort: 'fout', bericht: 'Vul een webadres in, bijvoorbeeld jouwbedrijf.nl' });
     res.end();
     return;
   }
@@ -145,6 +135,9 @@ async function afhandelen(req, res) {
     return;
   }
 
+  // Wie in de strafbank zit komt er niet in, en kost ons ook geen schijf.
+  if (geweerd(req, res)) return;
+
   const url = new URL(req.url, 'http://localhost');
 
   // Klantsites onder een map (zoals /herbstreatment) leven op een eigen service.
@@ -167,6 +160,7 @@ async function afhandelen(req, res) {
   else if (!extname(rel)) rel = join(rel, 'index.html');
 
   if (!magDit(rel)) {
+    strafpunt(req, rel);
     res.writeHead(404, { 'content-type': TYPES['.html'] }).end(await pagina());
     return;
   }
@@ -191,6 +185,10 @@ async function afhandelen(req, res) {
       koppen['content-encoding'] = ingepakt.vorm;
       koppen.vary = 'accept-encoding';
     }
+    /* Wie de contactpagina opent krijgt het bewijsje mee waar de sitescan om
+       vraagt. Een bezoeker merkt er niets van; een programma dat /api/scan
+       rechtstreeks aanroept heeft het niet. */
+    if (rel.startsWith('contact')) bewijsZetten(req, res, koppen);
     /* De beheerpagina mag niet in de lijst van iemand anders hangen: anders
        kan een vreemde pagina hem onzichtbaar over zijn eigen knoppen leggen en
        jou op "versturen" laten klikken terwijl je iets anders denkt aan te
@@ -203,6 +201,7 @@ async function afhandelen(req, res) {
     }
     res.writeHead(200, koppen).end(ingepakt ? ingepakt.inhoud : inhoud);
   } catch {
+    strafpunt(req, rel);
     try {
       res.writeHead(404, { 'content-type': TYPES['.html'] }).end(await pagina());
     } catch {

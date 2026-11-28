@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Voorbeelden — Eemland Digital</title>
-<meta name="description" content="Vier werkende voorbeeldsites van Eemland Digital. Geen plaatjes van een ontwerp, maar sites die je echt kunt gebruiken: een webshop die afrekent, een portaal waar je op inlogt, een planning die je versleept en een dashboard dat meebeweegt.">
+<meta name="description" content="Vijf werkende voorbeeldsites van Eemland Digital. Geen plaatjes van een ontwerp, maar sites die je echt kunt gebruiken: een webshop die afrekent, een portaal waar je op inlogt, een planning die je versleept, een dashboard dat meebeweegt en een SaaS-platform voor leveranciersrisico's.">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#0A0D16">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,6 +78,9 @@ h1 {
   margin-top: 16px; display: inline-flex; align-items: center; gap: 7px;
   font-weight: 600; font-size: .94rem; color: var(--accent);
 }
+.tegel.breed { grid-column: 1 / -1; flex-direction: row; }
+.tegel.breed .tegel-beeld { flex: 0 0 50%; aspect-ratio: auto; min-height: 260px; }
+@media (max-width: 760px) { .tegel.breed { flex-direction: column; } .tegel.breed .tegel-beeld { aspect-ratio: 16 / 9; min-height: 0; } }
 .tegel:hover .open i { transform: translateX(3px); }
 .open i { transition: transform .18s ease; }
 
@@ -93,8 +96,8 @@ h1 {
   <section class="kop">
     <div class="binnen">
       <a class="merkregel" href="https://eemland-digital.nl/"><i></i>Eemland Digital · terug naar het werk</a>
-      <h1>Vier sites die je echt kunt gebruiken.</h1>
-      <p class="lead">Geen plaatjes van een ontwerp en geen filmpje van iets dat ooit gewerkt heeft. Dit zijn <b>vier werkende sites</b>: je kunt er afrekenen, inloggen, een planning verslepen en een dashboard zien meebewegen. De bedrijven erachter zijn bedacht — de techniek eronder is echt, en die is wat je van mij krijgt.</p>
+      <h1>Vijf sites die je echt kunt gebruiken.</h1>
+      <p class="lead">Geen plaatjes van een ontwerp en geen filmpje van iets dat ooit gewerkt heeft. Dit zijn <b>vijf werkende sites</b>: je kunt er afrekenen, inloggen, een planning verslepen, een dashboard zien meebewegen en als drie verschillende rollen door één SaaS-platform lopen. De bedrijven erachter zijn bedacht — de techniek eronder is echt, en die is wat je van mij krijgt.</p>
     </div>
   </section>
 
@@ -207,13 +210,47 @@ h1 {
         </span>
       </a>
 
+      <a class="tegel breed" href="/keten/">
+        <span class="tegel-beeld">
+          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="320" height="180" fill="#F3F5F9"/>
+            <rect width="62" height="180" fill="#0E1B33"/>
+            <rect x="12" y="16" width="38" height="8" rx="4" fill="#2B4373"/>
+            <rect x="12" y="40" width="40" height="6" rx="3" fill="#22365F"/>
+            <rect x="12" y="54" width="32" height="6" rx="3" fill="#3E74F0"/>
+            <rect x="12" y="68" width="36" height="6" rx="3" fill="#22365F"/>
+            <rect x="12" y="82" width="28" height="6" rx="3" fill="#22365F"/>
+            <rect x="74" y="16" width="54" height="34" rx="6" fill="#fff" stroke="#E0E5EE"/>
+            <text x="82" y="40" font-family="Helvetica" font-size="15" font-weight="700" fill="#141D2E">22</text>
+            <rect x="134" y="16" width="54" height="34" rx="6" fill="#fff" stroke="#E0E5EE"/>
+            <text x="142" y="40" font-family="Helvetica" font-size="15" font-weight="700" fill="#B42318">2</text>
+            <rect x="194" y="16" width="54" height="34" rx="6" fill="#fff" stroke="#E0E5EE"/>
+            <text x="202" y="40" font-family="Helvetica" font-size="15" font-weight="700" fill="#A15C07">9</text>
+            <rect x="254" y="16" width="54" height="34" rx="6" fill="#fff" stroke="#E0E5EE"/>
+            <text x="262" y="40" font-family="Helvetica" font-size="15" font-weight="700" fill="#141D2E">8</text>
+            <rect x="74" y="60" width="234" height="104" rx="6" fill="#fff" stroke="#E0E5EE"/>
+            <rect x="86" y="74" width="80" height="6" rx="3" fill="#C9D2E1"/><rect x="232" y="72" width="38" height="10" rx="5" fill="#FDECEA"/><rect x="276" y="75" width="22" height="4" rx="2" fill="#B42318"/>
+            <rect x="86" y="96" width="64" height="6" rx="3" fill="#C9D2E1"/><rect x="232" y="94" width="38" height="10" rx="5" fill="#FDECEA"/><rect x="276" y="97" width="20" height="4" rx="2" fill="#B42318"/>
+            <rect x="86" y="118" width="90" height="6" rx="3" fill="#C9D2E1"/><rect x="232" y="116" width="38" height="10" rx="5" fill="#FDF1DE"/><rect x="276" y="119" width="15" height="4" rx="2" fill="#E07A10"/>
+            <rect x="86" y="140" width="72" height="6" rx="3" fill="#C9D2E1"/><rect x="232" y="138" width="38" height="10" rx="5" fill="#E2F4EC"/><rect x="276" y="141" width="7" height="4" rx="2" fill="#13795B"/>
+          </svg>
+        </span>
+        <span class="tegel-tekst">
+          <span class="tegel-soort">SaaS-platform</span>
+          <h2>SupplyChain Desk<span>Leveranciersrisico's onder NIS2</span></h2>
+          <p>Elke leverancier een eigen dossier met risicoscore, vragenlijst, bewijsstukken en verbeteracties. Log in als security manager, als auditor die alleen mag lezen, of als leverancier die de vragenlijst invult. Klanten zien nooit elkaars gegevens, en de server laat bij elke klik zien wat hij controleerde.</p>
+          <span class="kunde"><span>multi-tenant</span><span>rollen</span><span>risicomodel</span><span>vragenlijsten</span><span>audittrail</span><span>csv-export</span></span>
+          <span class="open">Open het platform <i>&rarr;</i></span>
+        </span>
+      </a>
+
     </div>
   </section>
 </main>
 
 <footer class="voet">
   <div class="binnen">
-    <p>De vier bedrijven hierboven zijn bedacht; alle namen, prijzen en gegevens zijn verzonnen. De sites zijn echt gebouwd en doen wat ze beloven. Gemaakt door <a href="https://eemland-digital.nl/">Eemland Digital</a> — <a href="https://eemland-digital.nl/contact/">laat je eigen site doormeten</a>.</p>
+    <p>De bedrijven hierboven zijn bedacht; alle namen, prijzen en gegevens zijn verzonnen. De sites zijn echt gebouwd en doen wat ze beloven. Gemaakt door <a href="https://eemland-digital.nl/">Eemland Digital</a> — <a href="https://eemland-digital.nl/contact/">laat je eigen site doormeten</a>.</p>
   </div>
 </footer>
 
